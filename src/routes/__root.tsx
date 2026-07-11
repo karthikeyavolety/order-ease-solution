@@ -83,9 +83,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "description", content: "Shop electronics, fashion, home & books at Nova. Fast delivery, secure checkout, and curated products for every day." },
       { name: "author", content: "Nova Store" },
       { property: "og:title", content: "Nova — Modern Online Store" },
-      { property: "og:description", content: "Shop electronics, fashion, home & books at Nova. Fast delivery and curated products." },
+      { property: "og:description", content: "Shop electronics, fashion, home & books at Nova. Fast delivery, secure checkout, and curated products for every day." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Nova — Modern Online Store" },
+      { name: "twitter:description", content: "Shop electronics, fashion, home & books at Nova. Fast delivery, secure checkout, and curated products for every day." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/522f80c6-64f9-4ee4-80de-886063324819/id-preview-c3a238fd--e320a053-c562-4f9f-9944-32884172026c.lovable.app-1783766263759.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/522f80c6-64f9-4ee4-80de-886063324819/id-preview-c3a238fd--e320a053-c562-4f9f-9944-32884172026c.lovable.app-1783766263759.png" },
     ],
     links: [
       {
