@@ -72,7 +72,7 @@ function ProductDetail() {
             </div>
             {product.images.length > 1 && (
               <div className="mt-3 flex gap-2">
-                {product.images.map((img, i) => (
+                {product.images.map((img: string, i: number) => (
                   <button key={i} onClick={() => setActiveImage(i)} className={`h-20 w-20 overflow-hidden rounded-lg border-2 ${i === activeImage ? "border-primary" : "border-transparent"}`}>
                     <img src={img} alt="" className="h-full w-full object-cover" />
                   </button>
