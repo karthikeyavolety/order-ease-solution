@@ -1,144 +1,297 @@
-# Nova — Modern Full-Stack Ecommerce Store
+# Full-Stack E-Commerce Store
 
-> Built for the **CodeAlpha Full-Stack Development Internship** — Simple E-commerce Store project.
+A modern, fully functional e-commerce platform built with React, Node.js, Express, and MongoDB.
 
-A production-ready ecommerce web app with authentication, product catalog, shopping cart, checkout, order management, reviews, wishlist, and a full admin dashboard.
+## 📋 Project Overview
 
-## Live demo
+This is a production-ready full-stack e-commerce application featuring user authentication, product management, shopping cart, checkout, order processing, and an admin dashboard. The application follows clean architecture principles and includes comprehensive error handling, validation, and security features.
 
-Preview URL is provided by Lovable — open the project and hit **Publish** to get a permanent URL.
+## ✨ Features
 
-## Architecture note (important for reviewers)
+### User Features
+- **Authentication**: Register, login, logout with JWT tokens
+- **Product Browsing**: Search, filter by category, price filtering, sorting
+- **Product Details**: Detailed product information, ratings, reviews, related products
+- **Shopping Cart**: Add/remove items, adjust quantities, persistent storage
+- **Checkout**: Complete order placement with delivery address
+- **User Dashboard**: Profile management, order history, wishlist
+- **Reviews & Ratings**: Leave product reviews and ratings
+- **Responsive Design**: Mobile, tablet, and desktop support
 
-The original brief called for a MERN stack (`client/` React + `server/` Express + MongoDB). This project targets a serverless-first runtime (Cloudflare Workers) where a long-running Express process cannot run, so the equivalent feature set is delivered on:
+### Admin Features
+- **Product Management**: Create, read, update, delete products
+- **Order Management**: View and update order status
+- **User Management**: View and manage users
+- **Analytics**: Dashboard with key metrics
+- **Image Upload**: Upload product images via Multer
 
-| Original brief | What this project uses | Why |
-|---|---|---|
-| Express REST API | **TanStack Start server routes** at `/api/*` | Same HTTP surface; runs on Workers |
-| MongoDB + Mongoose | **Postgres (Lovable Cloud)** + typed queries | Managed, transactional, RLS-secured |
-| JWT + bcrypt | **Lovable Cloud Auth** (JWT sessions, bcrypt-equivalent hashing) | Same guarantees, zero setup |
-| Multer / Cloudinary | **Lovable Cloud Storage** (`product-images` bucket) | S3-compatible object storage |
-| Helmet / CORS / Morgan / express-validator | Response headers, CORS, request logs, **Zod validation** | Same protections |
+### Technical Features
+- **Security**: Helmet, CORS, JWT authentication, bcrypt password hashing
+- **Validation**: Server-side and client-side input validation
+- **Error Handling**: Comprehensive error handling across the stack
+- **Performance**: Lazy loading, loading skeletons, optimized components
+- **Code Quality**: Clean architecture, reusable components, TypeScript
 
-**Every feature in the original spec is implemented.** The auth flow, cart, checkout, orders, admin CRUD, reviews, wishlist, image upload, protected routes, admin routes, and responsive UI are all fully wired to a real database.
+## 📁 Folder Structure
 
-## Tech stack
+```
+e-commerce/
+├── client/                 # React Frontend
+│   ├── src/
+│   │   ├── components/    # Reusable components
+│   │   ├── pages/         # Page components
+│   │   ├── layouts/       # Layout components
+│   │   ├── context/       # React Context API
+│   │   ├── hooks/         # Custom hooks
+│   │   ├── services/      # API services
+│   │   ├── assets/        # Images, icons, fonts
+│   │   ├── types/         # TypeScript types
+│   │   ├── utils/         # Utility functions
+│   │   ├── App.tsx        # Main app component
+│   │   └── main.tsx       # Entry point
+│   ├── index.html
+│   ├── package.json
+│   ├── tsconfig.json
+│   ├── vite.config.ts
+│   └── tailwind.config.js
+│
+└── server/                 # Node.js Backend
+    ├── src/
+    │   ├── config/        # Database and app config
+    │   ├── controllers/   # Route controllers
+    │   ├── middleware/    # Express middleware
+    │   ├── models/        # MongoDB models
+    │   ├── routes/        # API routes
+    │   ├── services/      # Business logic
+    │   ├── utils/         # Utility functions
+    │   ├── uploads/       # Image uploads
+    │   └── server.ts      # Main server file
+    ├── .env.example
+    ├── package.json
+    ├── tsconfig.json
+    └── README.md
+```
 
-- **React 19** + **Vite 7** + **TypeScript** (strict)
-- **Tailwind CSS v4** (CSS-first `@theme`, semantic tokens)
-- **TanStack Router** (file-based, type-safe) + **TanStack Query**
-- **TanStack Start** server functions & server routes
-- **React Hook Form** + **Zod** validation
-- **Lovable Cloud** — Postgres, Auth, Storage (Supabase under the hood)
-- **sonner** toast notifications, **lucide-react** icons, **shadcn/ui** primitives
+## 🚀 Installation
 
-## Features
+### Prerequisites
+- Node.js (v16 or higher)
+- npm or yarn
+- MongoDB Atlas account
 
-### Storefront
-- Landing page: hero, perks, categories grid, featured products, offers strip, testimonials, newsletter signup, footer
-- Product catalog with search, category filter, price filter, sorting, pagination
-- Product details: image gallery, description, specs, rating, reviews, add-to-cart, wishlist, related products
-- Sticky responsive header with live cart badge and user menu
-- Breadcrumb navigation, scroll-to-top button, empty states, skeleton loaders, toasts
+### Clone Repository
 
-### Cart & checkout
-- Add / remove / quantity / clear — persists per-user in DB, guests get localStorage that merges on login
-- Live totals: subtotal, 8% tax, free shipping over $100
-- Full-form checkout with Zod validation, saved-address auto-fill
-- Order confirmation page with receipt
+```bash
+git clone https://github.com/karthikeyavolety/order-ease-solution.git
+cd order-ease-solution
+```
 
-### Accounts
-- Email + password sign up / sign in / password reset (`/reset-password`)
-- Profile page: edit name, phone, saved address; change password
-- My Orders with per-order line items and live status
-- Wishlist page
+### Backend Setup
 
-### Admin (`/admin`, gated by `has_role(auth.uid(), 'admin')`)
-- Dashboard with revenue, orders, product, user counts + recent orders
-- Products: list, create, edit, delete, image upload (Lovable Cloud Storage)
-- Orders: view all, change status
-- Users: view profiles
+```bash
+cd server
+npm install
+```
+
+### Frontend Setup
+
+```bash
+cd client
+npm install
+```
+
+## 🗄️ MongoDB Setup
+
+1. Create a MongoDB Atlas account at https://www.mongodb.com/cloud/atlas
+2. Create a cluster and get your connection string
+3. Your connection string will look like:
+   ```
+   mongodb+srv://username:password@cluster.mongodb.net/dbname?retryWrites=true&w=majority
+   ```
+
+## 🔐 Environment Variables
+
+### Backend (.env in server folder)
+
+```env
+PORT=5000
+MONGO_URI=mongodb+srv://username:password@cluster.mongodb.net/ecommerce?retryWrites=true&w=majority
+JWT_SECRET=your_super_secret_jwt_key_min_32_chars_long
+JWT_EXPIRE=7d
+NODE_ENV=development
+CLIENT_URL=http://localhost:5173
+```
+
+### Frontend (.env in client folder)
+
+```env
+VITE_API_BASE_URL=http://localhost:5000
+```
+
+## 📦 Running the Application
+
+### Start Backend Server
+
+```bash
+cd server
+npm run dev
+```
+
+Server will run on `http://localhost:5000`
+
+### Start Frontend Development Server
+
+```bash
+cd client
+npm run dev
+```
+
+Frontend will run on `http://localhost:5173`
+
+## 🔗 API Endpoints
+
+### Authentication
+- `POST /api/auth/register` - Register new user
+- `POST /api/auth/login` - Login user
+- `GET /api/auth/profile` - Get user profile (protected)
+- `PUT /api/auth/profile` - Update profile (protected)
+- `POST /api/auth/change-password` - Change password (protected)
+
+### Products
+- `GET /api/products` - Get all products with filters
+- `GET /api/products/:id` - Get product details
+- `POST /api/products` - Create product (admin only)
+- `PUT /api/products/:id` - Update product (admin only)
+- `DELETE /api/products/:id` - Delete product (admin only)
+- `GET /api/products/categories` - Get all categories
+
+### Cart
+- `GET /api/cart` - Get user cart (protected)
+- `POST /api/cart` - Add item to cart (protected)
+- `PUT /api/cart/:itemId` - Update cart item (protected)
+- `DELETE /api/cart/:itemId` - Remove from cart (protected)
+- `DELETE /api/cart` - Clear cart (protected)
+
+### Orders
+- `POST /api/orders` - Create order (protected)
+- `GET /api/orders` - Get user orders (protected)
+- `GET /api/orders/admin/all` - Get all orders (admin only)
+- `GET /api/orders/:id` - Get order details (protected)
+- `PUT /api/orders/:id` - Update order status (admin only)
 
 ### Reviews
-- 1–5 star rating with comment, one review per user per product (upsert)
-- Public read, authenticated write, RLS enforced
+- `POST /api/reviews` - Create review (protected)
+- `GET /api/reviews/:productId` - Get product reviews
 
-## Database schema (Postgres, all with RLS)
+### Users (Admin)
+- `GET /api/users` - Get all users (admin only)
+- `PUT /api/users/:id` - Update user (admin only)
+- `DELETE /api/users/:id` - Delete user (admin only)
 
-`profiles`, `user_roles` (+ `has_role()` SECURITY DEFINER), `categories`, `products`, `cart_items`, `wishlist_items`, `orders`, `order_items`, `reviews`, `newsletter_subscribers`.
+## 🎨 Design
 
-RLS: users only touch their own carts/wishlists/orders/reviews; products & categories are world-readable; admin-only writes are gated by `has_role()`.
+### Color Palette
+- **Primary**: #2563EB (Blue)
+- **Secondary**: #0F172A (Dark Navy)
+- **Background**: #F8FAFC (Light Gray)
+- **Cards**: White with shadow
 
-## Folder structure
+### Responsive Breakpoints
+- **Mobile**: < 640px
+- **Tablet**: 640px - 1024px
+- **Desktop**: > 1024px
 
-```
-src/
-  routes/                    # File-based routes (TanStack Router)
-    index.tsx                # Landing
-    products/                # Catalog + detail
-    cart.tsx  checkout.tsx  order-success.$id.tsx
-    auth.tsx  reset-password.tsx
-    _authenticated/          # Login-required routes
-      profile.tsx  orders.tsx  wishlist.tsx
-      _admin/                # Admin-only routes (role-gated)
-        admin.index.tsx  admin.products.tsx  ...
-    sitemap[.]xml.ts         # Server route
-  components/
-    layout/                  # Navbar, Footer, ScrollToTop, SiteLayout
-    product/                 # ProductCard, ProductGrid, Rating
-    admin/                   # ProductForm
-    ui/                      # shadcn/ui primitives
-    Breadcrumbs.tsx
-  context/                   # AuthContext, CartContext, WishlistContext
-  providers/AppProviders.tsx
-  services/products.ts       # DB access layer
-  utils/format.ts
-  types/index.ts
-  integrations/supabase/     # Auto-generated Cloud client
-  assets/                    # Generated hero image
-  styles.css                 # Design system (Tailwind v4 tokens)
-supabase/migrations/         # SQL migrations (schema + RLS + seed)
-```
+## 🔒 Security Features
 
-## Running locally
+- JWT token-based authentication
+- bcrypt password hashing
+- Helmet.js for security headers
+- CORS protection
+- Input validation and sanitization
+- Protected routes and endpoints
+- HTTP-only cookies for tokens
 
-```bash
-bun install
-bun run dev
-```
+## 📚 Database Models
 
-The dev server runs at http://localhost:8080 with hot reload.
-
-Build for production:
-
-```bash
-bun run build
+### User
+```javascript
+{
+  name: String,
+  email: String (unique),
+  password: String (hashed),
+  phone: String,
+  address: String,
+  role: String ("user" or "admin"),
+  createdAt: Date,
+  updatedAt: Date
+}
 ```
 
-## Environment variables
-
-See `.env.example`. In Lovable, these are auto-provisioned. For local dev outside Lovable you would provide your own Postgres/Auth backing.
-
-## Making yourself an admin
-
-1. Sign up for an account through `/auth`.
-2. In the Lovable Cloud dashboard (or via SQL), insert a row into `user_roles`:
-
-```sql
-INSERT INTO public.user_roles (user_id, role)
-VALUES ('<your-user-id-from-auth-users>', 'admin');
+### Product
+```javascript
+{
+  title: String,
+  description: String,
+  category: String,
+  brand: String,
+  price: Number,
+  discount: Number,
+  stock: Number,
+  rating: Number,
+  images: [String],
+  specifications: Object,
+  createdAt: Date,
+  updatedAt: Date
+}
 ```
 
-3. Sign out and back in — an **Admin dashboard** entry appears in the account menu.
+### Order
+```javascript
+{
+  user: ObjectId,
+  items: [{
+    product: ObjectId,
+    quantity: Number,
+    price: Number
+  }],
+  total: Number,
+  tax: Number,
+  shipping: Number,
+  shippingAddress: Object,
+  paymentStatus: String,
+  orderStatus: String,
+  createdAt: Date
+}
+```
 
-## Screenshots
+## 🚀 Deployment
 
-_Add screenshots of the landing page, product page, cart, checkout, and admin dashboard here._
+### Deploy Backend (Heroku/Railway/Render)
 
-## Deployment
+1. Create account on your chosen platform
+2. Connect your GitHub repository
+3. Add environment variables
+4. Deploy
 
-Publish directly from Lovable — one click. Custom domains are supported.
+### Deploy Frontend (Vercel/Netlify)
 
-## Credits
+1. Build the frontend: `npm run build`
+2. Connect to Vercel/Netlify
+3. Set `VITE_API_BASE_URL` environment variable
+4. Deploy
 
-Built by [your name] for the **CodeAlpha Full-Stack Development Internship, 2026**. Demo product photos courtesy of Unsplash contributors.
+## 📝 License
+
+This project is open source and available under the MIT License.
+
+## 👨‍💻 Author
+
+Created as part of CodeAlpha Full Stack Development Internship
+
+## 🤝 Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+---
+
+**Built with ❤️ for CodeAlpha**
